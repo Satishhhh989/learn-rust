@@ -1,0 +1,616 @@
+/* ===================================
+   Learn Rust — Sketchnote Theme
+   Warm, pastel, handwritten aesthetic
+   =================================== */
+
+/* --- Reset & Base --- */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Nunito', system-ui, sans-serif;
+  background-color: #FFFAF5;
+  color: #2D2D2D;
+  line-height: 1.7;
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+/* --- Background texture (subtle dot grid) --- */
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, #e8ddd3 0.8px, transparent 0.8px);
+  background-size: 28px 28px;
+  opacity: 0.3;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* --- Layout Container --- */
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* --- Landing Section --- */
+
+.landing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  text-align: center;
+  padding: 120px 24px 80px;
+  position: relative;
+}
+
+/* Decorative doodle sparkles */
+.landing::before {
+  content: '✦';
+  position: absolute;
+  top: 18%;
+  left: 12%;
+  font-size: 28px;
+  color: #F0C75E;
+  opacity: 0.5;
+  animation: float 4s ease-in-out infinite;
+}
+
+.landing::after {
+  content: '✦';
+  position: absolute;
+  top: 22%;
+  right: 14%;
+  font-size: 20px;
+  color: #E88CA5;
+  opacity: 0.5;
+  animation: float 5s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.landing__icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.landing__title {
+  font-family: 'Caveat', cursive;
+  font-size: 90px;
+  font-weight: 700;
+  line-height: 1;
+  color: #2D2D2D;
+  position: relative;
+}
+
+/* Underline doodle */
+.landing__title::after {
+  content: '';
+  display: block;
+  width: 200px;
+  height: 6px;
+  margin: 8px auto 0;
+  background-color: #F8D7DA;
+  border-radius: 4px;
+  transform: rotate(-1deg);
+}
+
+/* --- Section Divider --- */
+
+.section-divider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 0;
+}
+
+.section-divider__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #D4CDBE;
+}
+
+.section-divider__dot:nth-child(2) {
+  width: 8px;
+  height: 8px;
+  background-color: #E88CA5;
+}
+
+.landing__subtitle {
+  margin-top: 24px;
+  font-size: 19px;
+  font-weight: 400;
+  color: #666666;
+  line-height: 1.6;
+  max-width: 440px;
+}
+
+.landing__cta {
+  margin-top: 48px;
+  display: inline-block;
+  padding: 15px 36px;
+  font-size: 17px;
+  font-weight: 700;
+  font-family: 'Nunito', system-ui, sans-serif;
+  color: #2D2D2D;
+  background-color: #FFF3CD;
+  border: 2px dashed #E8C85A;
+  border-radius: 14px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.landing__cta:hover {
+  background-color: #FFECAA;
+  box-shadow: 4px 4px 0 #E8C85A;
+  transform: translate(-2px, -2px);
+}
+
+.landing__cta:active {
+  transform: translate(0, 0);
+  box-shadow: 2px 2px 0 #E8C85A;
+}
+
+/* --- Roadmap Section --- */
+
+.roadmap {
+  padding: 60px 24px 120px;
+}
+
+.roadmap__header {
+  text-align: center;
+  margin-bottom: 72px;
+}
+
+.roadmap__heading {
+  font-family: 'Caveat', cursive;
+  font-size: 52px;
+  font-weight: 700;
+  color: #7BC9A0;
+}
+
+.roadmap__description {
+  margin-top: 8px;
+  font-size: 17px;
+  color: #888888;
+  font-style: italic;
+}
+
+/* --- Timeline --- */
+
+.timeline {
+  position: relative;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* Dashed vertical line */
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 23px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    #D4CDBE 0,
+    #D4CDBE 8px,
+    transparent 8px,
+    transparent 16px
+  );
+}
+
+/* --- Step Card --- */
+
+.step {
+  position: relative;
+  padding-left: 72px;
+  margin-bottom: 48px;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.step:last-child {
+  margin-bottom: 0;
+}
+
+.step.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Timeline dot */
+.step__dot {
+  position: absolute;
+  left: 11px;
+  top: 30px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: #FFFAF5;
+  border: 3px solid #D4CDBE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  transition: border-color 0.4s ease, background-color 0.4s ease, transform 0.3s ease;
+}
+
+.step.is-visible .step__dot {
+  transform: scale(1.1);
+}
+
+.step__dot-inner {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: transparent;
+  transition: background-color 0.4s ease;
+}
+
+/* Dot colors per step */
+.step:nth-child(1).is-visible .step__dot { border-color: #E88CA5; }
+.step:nth-child(1).is-visible .step__dot-inner { background-color: #E88CA5; }
+
+.step:nth-child(2).is-visible .step__dot { border-color: #7BC9A0; }
+.step:nth-child(2).is-visible .step__dot-inner { background-color: #7BC9A0; }
+
+.step:nth-child(3).is-visible .step__dot { border-color: #F0C75E; }
+.step:nth-child(3).is-visible .step__dot-inner { background-color: #F0C75E; }
+
+.step:nth-child(4).is-visible .step__dot { border-color: #B39DDB; }
+.step:nth-child(4).is-visible .step__dot-inner { background-color: #B39DDB; }
+
+.step:nth-child(5).is-visible .step__dot { border-color: #E88CA5; }
+.step:nth-child(5).is-visible .step__dot-inner { background-color: #E88CA5; }
+
+.step:nth-child(6).is-visible .step__dot { border-color: #79C4E0; }
+.step:nth-child(6).is-visible .step__dot-inner { background-color: #79C4E0; }
+
+.step:nth-child(7).is-visible .step__dot { border-color: #7BC9A0; }
+.step:nth-child(7).is-visible .step__dot-inner { background-color: #7BC9A0; }
+
+/* Card */
+.step__card {
+  border-radius: 16px;
+  padding: 28px 30px;
+  border: 2px solid transparent;
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+  position: relative;
+  overflow: visible;
+}
+
+/* Decorative tape strip on top of cards */
+.step__card::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 32px;
+  width: 48px;
+  height: 12px;
+  border-radius: 2px;
+  opacity: 0.45;
+  transform: rotate(-2deg);
+}
+
+.step:nth-child(1) .step__card::before { background-color: #E88CA5; }
+.step:nth-child(2) .step__card::before { background-color: #7BC9A0; }
+.step:nth-child(3) .step__card::before { background-color: #F0C75E; }
+.step:nth-child(4) .step__card::before { background-color: #B39DDB; }
+.step:nth-child(5) .step__card::before { background-color: #E88CA5; }
+.step:nth-child(6) .step__card::before { background-color: #79C4E0; }
+.step:nth-child(7) .step__card::before { background-color: #7BC9A0; }
+
+/* Subtle rotation for sketchnote feel */
+.step:nth-child(odd) .step__card { transform: rotate(-0.4deg); }
+.step:nth-child(even) .step__card { transform: rotate(0.4deg); }
+.step.is-visible:nth-child(odd) .step__card { transform: rotate(-0.4deg); }
+.step.is-visible:nth-child(even) .step__card { transform: rotate(0.4deg); }
+
+.step__card:hover {
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.06);
+  transform: rotate(0deg) translateY(-2px) !important;
+}
+
+/* Card colors */
+.step:nth-child(1) .step__card {
+  background-color: #FFF0F2;
+  border-color: #F5C6CE;
+}
+
+.step:nth-child(2) .step__card {
+  background-color: #EEFBF0;
+  border-color: #B8E6C4;
+}
+
+.step:nth-child(3) .step__card {
+  background-color: #FFFAE8;
+  border-color: #EDDA8C;
+}
+
+.step:nth-child(4) .step__card {
+  background-color: #F3EEFF;
+  border-color: #CCBCEE;
+}
+
+.step:nth-child(5) .step__card {
+  background-color: #FFF0F2;
+  border-color: #F5C6CE;
+}
+
+.step:nth-child(6) .step__card {
+  background-color: #E8F6FC;
+  border-color: #A8D8EA;
+}
+
+.step:nth-child(7) .step__card {
+  background-color: #EEFBF0;
+  border-color: #B8E6C4;
+}
+
+/* Step header with optional tag */
+.step__header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.step__tag {
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+.step__tag--optional {
+  background-color: #FFF3CD;
+  color: #9A7B1A;
+  border: 1px solid #EDDA8C;
+}
+
+.step__number {
+  font-family: 'Caveat', cursive;
+  font-size: 18px;
+  font-weight: 700;
+  color: #999999;
+  margin-bottom: 0;
+}
+
+.step__title {
+  font-family: 'Caveat', cursive;
+  font-size: 30px;
+  font-weight: 700;
+  color: #2D2D2D;
+  line-height: 1.2;
+}
+
+.step__note {
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: #999999;
+  font-style: italic;
+}
+
+.step__description {
+  margin-top: 8px;
+  font-size: 15px;
+  color: #555555;
+  line-height: 1.7;
+}
+
+/* Action buttons */
+.step__actions {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.step__button {
+  display: inline-block;
+  padding: 9px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'Nunito', system-ui, sans-serif;
+  color: #2D2D2D;
+  background-color: #FFFFFF;
+  border: 2px dashed #D4CDBE;
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.step__button:hover {
+  background-color: #FFF9F0;
+  border-color: #B0A696;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.06);
+  transform: translate(-1px, -1px);
+}
+
+.step__button:active {
+  transform: translate(0, 0);
+  box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.06);
+}
+
+/* Button accent colors per card */
+.step:nth-child(1) .step__button { border-color: #F5C6CE; }
+.step:nth-child(1) .step__button:hover { background-color: #FFF8F9; border-color: #E88CA5; }
+
+.step:nth-child(2) .step__button { border-color: #B8E6C4; }
+.step:nth-child(2) .step__button:hover { background-color: #F5FFF5; border-color: #7BC9A0; }
+
+.step:nth-child(3) .step__button { border-color: #EDDA8C; }
+.step:nth-child(3) .step__button:hover { background-color: #FFFDF5; border-color: #D4B84A; }
+
+.step:nth-child(4) .step__button { border-color: #CCBCEE; }
+.step:nth-child(4) .step__button:hover { background-color: #FAF8FF; border-color: #B39DDB; }
+
+.step:nth-child(5) .step__button { border-color: #F5C6CE; }
+.step:nth-child(5) .step__button:hover { background-color: #FFF8F9; border-color: #E88CA5; }
+
+.step:nth-child(6) .step__button { border-color: #A8D8EA; }
+.step:nth-child(6) .step__button:hover { background-color: #F5FBFF; border-color: #79C4E0; }
+
+.step:nth-child(7) .step__button { border-color: #B8E6C4; }
+.step:nth-child(7) .step__button:hover { background-color: #F5FFF5; border-color: #7BC9A0; }
+
+/* --- Footer --- */
+
+.footer {
+  text-align: center;
+  padding: 56px 24px;
+  border-top: 2px dashed #E8DDD3;
+}
+
+.footer__text {
+  font-size: 15px;
+  color: #999999;
+  font-style: italic;
+}
+
+.footer__credit {
+  margin-top: 10px;
+  font-family: 'Caveat', cursive;
+  font-size: 18px;
+  color: #B0A696;
+}
+
+/* --- Responsive --- */
+
+@media (max-width: 768px) {
+  .landing {
+    min-height: 85vh;
+    padding: 80px 20px 60px;
+  }
+
+  .landing::before,
+  .landing::after {
+    display: none;
+  }
+
+  .landing__title {
+    font-size: 64px;
+  }
+
+  .landing__subtitle {
+    font-size: 17px;
+    margin-top: 18px;
+  }
+
+  .landing__cta {
+    margin-top: 36px;
+    padding: 13px 30px;
+  }
+
+  .roadmap {
+    padding: 40px 20px 80px;
+  }
+
+  .roadmap__heading {
+    font-size: 42px;
+  }
+
+  .roadmap__header {
+    margin-bottom: 56px;
+  }
+
+  .timeline::before {
+    left: 19px;
+  }
+
+  .step {
+    padding-left: 56px;
+    margin-bottom: 36px;
+  }
+
+  .step__dot {
+    left: 8px;
+    top: 26px;
+    width: 23px;
+    height: 23px;
+  }
+
+  .step__dot-inner {
+    width: 9px;
+    height: 9px;
+  }
+
+  .step__card {
+    padding: 22px 24px;
+    border-radius: 14px;
+  }
+
+  .step:nth-child(odd) .step__card,
+  .step:nth-child(even) .step__card,
+  .step.is-visible:nth-child(odd) .step__card,
+  .step.is-visible:nth-child(even) .step__card {
+    transform: rotate(0deg);
+  }
+
+  .step__title {
+    font-size: 26px;
+  }
+
+  .step__description {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .landing__title {
+    font-size: 50px;
+  }
+
+  .landing__subtitle {
+    font-size: 16px;
+  }
+
+  .roadmap__heading {
+    font-size: 36px;
+  }
+
+  .step__card {
+    padding: 18px 20px;
+  }
+
+  .step__actions {
+    flex-direction: column;
+  }
+
+  .step__button {
+    text-align: center;
+  }
+}
